@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam Management</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+
+    <link rel="stylesheet" href="../CSS/StyleDashboard.css">
+    <link rel="stylesheet" href="../CSS/Exam.css">
+</head>
+
+<body>
+
+<div class="page">
+
+    <!-- Navbar -->
+    <div id="navbar-container"></div>
+
+    <main class="container">
+
+        <!-- Sidebar -->
+        <div id="sidebar-container"></div>
+
+        <div class="menu-overlay" id="menu-overlay"></div>
+
+        <div class="main exam-page">
+
+            <!-- ================= Header ================= -->
+
+            <section class="exam-header">
+
+                <div class="header-text">
+                    <h1>Exams</h1>
+                    <p>Manage exam schedules, results, and settings.</p>
+
+                    <div class="search-box">
+
+                        <input
+                            type="search"
+                            id="exam-search"
+                            placeholder="Search exams..."
+                        >
+
+                        <button>
+                            <i class="fas fa-search"></i>
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <button
+                    class="btn-primary"
+                    onclick="openModal()">
+
+                    <i class="fas fa-plus"></i>
+
+                    Add Exam
+
+                </button>
+
+            </section>
+
+            <!-- ================= Statistics ================= -->
+
+            <section class="exam-summary">
+
+                <div class="summary-card">
+
+                    <h2 id="total-exams">12</h2>
+
+                    <p>Total Exams</p>
+
+                </div>
+
+                <div class="summary-card">
+
+                    <h2 id="upcoming-exams">5</h2>
+
+                    <p>Upcoming Exams</p>
+
+                </div>
+
+                <div class="summary-card">
+
+                    <h2 id="completed-exams">7</h2>
+
+                    <p>Completed Exams</p>
+
+                </div>
+
+            </section>
+
+            <!-- ================= Table ================= -->
+
+            <section class="table-card">
+
+                <div class="table-wrapper">
+
+                    <table class="exam-table">
+
+                        <thead>
+
+                        <tr>
+
+                            <th>ID</th>
+
+                            <th>EXAM NAME</th>
+
+                            <th>SUBJECT</th>
+
+                            <th>GRADE LEVEL</th>
+
+                            <th>DATE</th>
+
+                            <th>START TIME</th>
+
+                            <th>END TIME</th>
+
+                            <th>STATUS</th>
+
+                            <th>ACTION</th>
+
+                        </tr>
+
+                        </thead>
+
+                        <tbody id="exam-table-body">
+
+                            <tr>
+
+                                <td>1</td>
+
+                                <td>Exam Name 1</td>
+
+                                <td>English</td>
+
+                                <td>Grade 5</td>
+
+                                <td>2026-06-09</td>
+
+                                <td>09:00 AM</td>
+
+                                <td>12:00 PM</td>
+
+                                <td>
+
+                                    <span class="status completed">
+
+                                        Completed
+
+                                    </span>
+
+                                </td>
+
+                                <td>
+
+                                    <button class="btn-edit">
+
+                                        <i class="fas fa-pen"></i>
+
+                                        Edit
+
+                                    </button>
+
+                                    <button class="btn-delete">
+
+                                        <i class="fas fa-trash"></i>
+
+                                        Delete
+
+                                    </button>
+
+                                </td>
+
+                            </tr>
+
+                            <tr>
+
+                                <td>2</td>
+
+                                <td>Exam Name 2</td>
+
+                                <td>Mathematics</td>
+
+                                <td>Grade 6</td>
+
+                                <td>2026-06-17</td>
+
+                                <td>09:00 AM</td>
+
+                                <td>12:00 PM</td>
+
+                                <td>
+
+                                    <span class="status upcoming">
+
+                                        Upcoming
+
+                                    </span>
+
+                                </td>
+
+                                <td>
+
+                                    <button class="btn-edit">
+
+                                        <i class="fas fa-pen"></i>
+
+                                        Edit
+
+                                    </button>
+
+                                    <button class="btn-delete">
+
+                                        <i class="fas fa-trash"></i>
+
+                                        Delete
+
+                                    </button>
+
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+<!-- ================= Modal ================= -->
+
+<div id="exam-modal" class="modal">
+
+    <div class="modal-content">
+
+        <h2 id="modal-title">
+
+            Add Exam
+
+        </h2>
+
+        <form id="exam-form">
+
+            <input type="hidden" id="exam-id">
+
+            <div class="form-group">
+
+                <label>Exam Name</label>
+
+                <input
+                    type="text"
+                    id="exam-name"
+                    required
+                >
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Subject</label>
+
+              <div class="form-group">
+
+
+    <input
+        list="subject-list"
+        id="exam-subject"
+        placeholder="Enter or select subject"
+        required
+    >
+
+    <datalist id="subject-list">
+
+        <option value="Mathematics">
+        <option value="English">
+        <option value="Science">
+        <option value="Khmer">
+        <option value="History">
+
+    </datalist>
+
+</div>
+            </div>
+
+            <div class="form-group">
+
+                <label>Grade Level</label>
+
+                <select id="exam-grade">
+
+                    <option>Grade 1</option>
+                    <option>Grade 2</option>
+                    <option>Grade 3</option>
+                    <option>Grade 4</option>
+                    <option>Grade 5</option>
+                    <option>Grade 6</option>
+
+                </select>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Date</label>
+
+                <input
+                    type="date"
+                    id="exam-date"
+                >
+
+            </div>
+
+            <div class="form-group">
+
+    <label>Start Time</label>
+
+    <input
+        type="time"
+        id="start-time"
+        required
+    >
+
+</div>
+
+<div class="form-group">
+
+    <label>End Time</label>
+
+    <input
+        type="time"
+        id="end-time"
+        required
+    >
+
+</div>
+
+            <div class="form-group">
+
+                <label>Status</label>
+
+                <select id="exam-status">
+
+                    <option>Upcoming</option>
+
+                    <option>Completed</option>
+
+                </select>
+
+            </div>
+
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    class="btn"
+                    onclick="closeModal()">
+
+                    Cancel
+
+                </button>
+
+                <button
+                    type="submit"
+                    class="btn btn-primary">
+
+                    Save
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/appwrite@13.0.1"></script>
+
+<script type="module" src="../JS/component.js"></script>
+
+<script type="module" src="../JS/Exam.js"></script>
+
+<script>
+
+function openModal(id = null){
+
+    const modal = document.getElementById("exam-modal");
+
+    const form = document.getElementById("exam-form");
+
+    if(id && window.editExam){
+
+        window.editExam(id);
+
+        return;
+
+    }
+
+    form.reset();
+
+    document.getElementById("exam-id").value = "";
+
+    document.getElementById("modal-title").innerText = "Add Exam";
+
+    modal.classList.add("active");
+
+    document.body.classList.add("modal-open");
+
+}
+
+function closeModal(){
+
+    document
+        .getElementById("exam-modal")
+        .classList.remove("active");
+
+    document.body.classList.remove("modal-open");
+
+}
+
+</script>
+
+</body>
+</html>

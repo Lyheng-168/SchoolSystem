@@ -1,0 +1,552 @@
+/* ==========================================================================
+   📚 LIBRARY MANAGEMENT ENHANCED RESPONSIVE STYLESHEET
+   ========================================================================== */
+
+:root {
+  /* Matching your beautiful blue dashboard theme variables */
+  --primary: #1a32e3;
+  --accent: #3b82f6;
+  --success: #10b981;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  margin: 0;
+}
+
+/* Base Wrapper Adjustments */
+.library-page {
+  padding: 24px;
+  width: 100%;
+  box-sizing: border-box;
+  overflow-x: hidden; /* Prevent horizontal container spilling */
+}
+
+/* ================= COMPACT & FLEXIBLE HEADER ================= */
+.library-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap; /* Wraps items cleanly on smaller screens */
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.library-header h1 {
+  font-size: 26px;
+  margin: 0;
+  color: var(--text);
+}
+
+.library-header .subtitle {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 6px 0 0 0;
+}
+
+.header-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* Magnifying Search Input Icon Control */
+.search-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-input-wrapper .search-icon {
+  position: absolute;
+  left: 14px;
+  color: var(--muted);
+  font-size: 14px;
+  pointer-events: none;
+}
+
+#bookSearch {
+  padding: 10px 16px 10px 38px;
+  width: 260px;
+  border-radius: 10px;
+  background-color: var(--surface);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  color: var(--text);
+  font-size: 14px;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+#bookSearch:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+/* Button Base Styles */
+.btn {
+  padding: 10px 18px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background-color: #1224cc;
+}
+
+.btn-accent {
+  background-color: var(--accent);
+  color: #ffffff;
+}
+
+.btn-secondary {
+  background-color: var(--surface-strong, #f1f5f9);
+  color: var(--text);
+}
+
+.btn-secondary:hover {
+  background-color: rgba(59, 130, 246, 0.1);
+  color: var(--primary);
+}
+
+/* ================= FLUID STATS BLOCKS (SMOOTHER SCALING) ================= */
+.stats-row {
+  display: grid;
+  /* IMPROVED: Use dynamic auto-fill with a smaller minimum.
+     This makes cards stay in a row longer on medium screens. */
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 16px;
+  margin-bottom: 25px;
+  width: 100%;
+}
+
+.stat-card {
+  background-color: var(--surface);
+  padding: 15px; /* Sightly reduced padding for smoother tight fit */
+  border-radius: 14px;
+  box-shadow: 0 4px 15px var(--card-shadow);
+  border: 1px solid rgba(148, 163, 184, 0.08);
+  display: flex;
+  align-items: center;
+  gap: 12px; /* reduced gap */
+}
+
+.stat-icon-wrapper {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0; /* Important: Icon won't squash */
+}
+
+.blue-icon { background: rgba(26, 50, 227, 0.08); color: #1a32e3; }
+.green-icon { background: rgba(16, 185, 129, 0.08); color: var(--success); }
+.red-icon { background: rgba(239, 68, 68, 0.08); color: var(--danger); }
+.purple-icon { background: rgba(139, 92, 246, 0.08); color: #8b5cf6; }
+
+.stat-text {
+    min-width: 0; /* prevents flex overflow */
+}
+
+.stat-text p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 500;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap; /* Handles very narrow fits gracefuly */
+}
+
+.stat-text h2 {
+  margin: 4px 0 0 0;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+/* ================= MAIN RESPONSIVE GRID LAYOUT (SMOOTH TRANSITION FIX) ================= */
+/* ================= FULL WIDTH TABLE LAYOUT ================= */
+
+.library-main-grid {
+  display: block;   /* REMOVE GRID COMPLETELY */
+  width: 100%;
+}
+
+.catalog-card {
+  background-color: var(--surface);
+  padding: 20px;
+  border-radius: 14px;
+  box-shadow: 0 4px 15px var(--card-shadow);
+  border: 1px solid rgba(148, 163, 184, 0.08);
+
+  width: 100%;      /* FULL WIDTH */
+  max-width: 100%;
+  min-width: 0;
+}
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.card-header h3 {
+  margin: 0;
+  font-size: 18px;
+  color: var(--text);
+}
+
+.catalog-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap; /* Actions wrap if necessary */
+}
+
+.catalog-actions select {
+  padding: 8px 12px;
+  border-radius: 8px;
+  background-color: var(--surface);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  color: var(--text);
+  font-size: 13px;
+  outline: none;
+  cursor: pointer;
+}
+
+/* Table Containment */
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.table-data {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 800px; /* IMPORTANT for better layout */
+}
+.table-data th {
+  padding: 12px 16px;
+  background: rgba(0, 0, 0, 0.02);
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.table-data td {
+  padding: 12px 16px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+  font-size: 14px;
+}
+.table-data td:last-child {
+    text-align: center;
+    white-space: nowrap;
+}
+
+.table-data th,
+.table-data td {
+    text-align: center;
+    vertical-align: middle;
+}
+
+/* Badges styling */
+.badge {
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.badge-available { background: rgba(16, 185, 129, 0.1); color: var(--success); }
+.badge-borrowed { background: rgba(245, 158, 11, 0.1); color: var(--warning); }
+
+/* ================= RIGHT INTERACTIVE SIDEBAR ================= */
+.sidebar-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sidebar-cards .small-card {
+  padding: 18px;
+  border-radius: 14px;
+  background-color: var(--surface);
+  box-shadow: 0 4px 15px var(--card-shadow);
+  border: 1px solid rgba(148, 163, 184, 0.08);
+}
+
+.sidebar-cards .small-card h3 {
+  margin: 0 0 12px 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.input-action-group {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap; /* Input/Button stack if card gets too thin */
+}
+
+.input-action-group input {
+  flex: 1;
+  min-width: 150px; /* Minimum width for input */
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  background: var(--surface);
+  color: var(--text);
+  outline: none;
+  font-size: 13px;
+}
+
+.input-action-group .btn {
+    flex-shrink: 0;
+}
+
+.no-data-notice {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 0;
+  font-size: 13px;
+}
+
+.report-actions-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.report-actions-stack .btn {
+  width: 100%;
+}
+
+/* ==========================================================================
+   📱 MEDIA RESPONSIVE QUERIES & BREAKPOINTS
+   ========================================================================== */
+
+/* Tablet & Smaller Desktop Views */
+@media (max-width: 1100px) {
+  .library-main-grid {
+    grid-template-columns: 1fr; /* Sidebar collapses under the main catalog card */
+  }
+}
+
+/* Mobile Screens */
+@media (max-width: 650px) {
+  .library-page {
+    padding: 16px;
+  }
+
+  .library-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .header-actions {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .search-input-wrapper, 
+  #bookSearch,
+  .header-actions .btn {
+    width: 100%; /* Forms expand nicely to cover width */
+  }
+
+  .card-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .catalog-actions {
+    width: 100%;
+  }
+
+  .catalog-actions select {
+    flex: 1;
+  }
+}
+
+/* Dark mode theme configurations */
+.dark-theme { 
+  --bg: #071024; 
+  --surface: #0b1220; 
+  --muted: #9aa6bf; 
+  --text: #e6eef9; 
+  --primary: #60a5fa; 
+}
+/* ================= BOOK MODAL ================= */
+
+/* ================= BOOK MODAL ================= */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    display: none;
+    justify-content: center;
+    align-items: center;   /* Center vertically */
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 9999;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.modal.active {
+    display: flex;
+}
+.modal-content {
+    width: 100%;
+    max-width: 520px;
+    background: #fff;
+    border-radius: 14px;
+    padding: 24px;
+    box-shadow: 0 15px 40px rgba(0,0,0,.25);
+    margin: auto;
+}
+.modal-content h2 {
+    margin-bottom: 20px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid #dcdcdc;
+    border-radius: 10px;
+    font-size: 15px;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.toggle-btn {
+    background: #ff9800;
+    color: white;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-left: 5px;
+}
+
+.toggle-btn:hover {
+    background: #e68900;
+}
+/* ================= ACTION BUTTONS ================= */
+
+.action-cell {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+}
+
+/* base button style */
+.btn-icon {
+    width: auto;          /* CHANGE THIS */
+    min-width: 70px;      /* ADD THIS */
+    height: 36px;
+    padding: 0 12px;      /* ADD THIS */
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    color: white;
+}
+
+/* EDIT BUTTON */
+/* ================= ACTION BUTTONS (NEW MODERN STYLE) ================= */
+
+.edit-btn,
+.delete-btn,
+.toggle-btn {
+    border: none;
+    padding: 6px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    color: white;
+    margin: 2px;
+    transition: all 0.2s ease;
+}
+
+/* EDIT */
+.edit-btn {
+    background: #3b82f6;
+}
+.edit-btn:hover {
+    background: #2563eb;
+    transform: translateY(-2px);
+}
+
+/* DELETE */
+.delete-btn {
+    background: #ef4444;
+}
+.delete-btn:hover {
+    background: #dc2626;
+    transform: translateY(-2px);
+}
+
+/* TOGGLE */
+.toggle-btn {
+    background: #f59e0b;
+}
+.toggle-btn:hover {
+    background: #d97706;
+    transform: translateY(-2px);
+}
+
+/* ICON size */
+.btn-icon i {
+    font-size: 14px;
+}

@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings</title>
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+
+    <link rel="stylesheet" href="../CSS/StyleDashboard.css">
+    <link rel="stylesheet" href="../CSS/Settings.css">
+</head>
+
+<body>
+
+    <div class="page">
+
+    <div id="navbar-container"></div>
+
+    <main class="container">
+
+        <div id="sidebar-container"></div>
+
+        <!-- Mobile Overlay -->
+        <div class="menu-overlay" id="menu-overlay"></div>
+
+        <div class="main">
+
+                <div class="settings-header">
+                    <h1>Settings</h1>
+                    <!-- <p>Manage your account and application preferences.</p> -->
+                </div>
+
+                <div class="settings-container">
+
+                    <!-- Left Menu -->
+                    <div class="settings-menu">
+
+                        <button class="menu-item active" data-tab="school">
+                            <i class="fa-solid fa-school"></i>
+                            School Information
+                        </button>
+
+                        <button class="menu-item" data-tab="theme">
+                            <i class="fa-solid fa-sun"></i>
+                            Light
+                        </button>
+
+                        <button class="menu-item" data-tab="language">
+                            <i class="fa-solid fa-globe"></i>
+                            Language
+                        </button>
+
+                        <button class="menu-item" data-tab="about">
+                            <i class="fa-solid fa-circle-info"></i>
+                            About
+                        </button>
+
+                    </div>
+
+                    <!-- Right Content -->
+                    <div class="settings-content">
+
+                        <!-- ================= School ================= -->
+
+                        <div class="tab-content active" id="school">
+
+                            <div class="content-header">
+                                <h2>
+                                    <i class="fa-solid fa-school"></i>
+                                    School Information
+                                </h2>
+
+                                <!-- <p>
+                                    View your school details and information.
+                                </p> -->
+                            </div>
+
+                            <div class="school-layout">
+
+                                <div class="school-logo">
+
+                                    <h4>School Logo</h4>
+
+                                    <img src="../Image/WatTn.png">
+
+                                  
+
+                                </div>
+
+                                <div class="school-info">
+
+                                    <div class="info-row">
+                                        <div class="title">
+                                            <i class="fa-solid fa-school"></i>
+                                            School Name
+                                        </div>
+
+                                        <div class="value">
+                                            ពុទ្ធិកបឋមសិក្សាសម្ដេចព្រះអភិសិរីធម្មិការាម
+                                        </div>
+                                    </div>
+
+                                    <div class="info-row">
+                                        <div class="title">
+                                            <i class="fa-solid fa-envelope"></i>
+                                            School Email
+                                        </div>
+
+                                        <div class="value">
+                                            btbschool@gmail.com
+                                        </div>
+                                    </div>
+
+                                    <div class="info-row">
+                                        <div class="title">
+                                            <i class="fa-solid fa-phone"></i>
+                                            School Phone
+                                        </div>
+
+                                        <div class="value">
+                                            +855 12 345 678
+                                        </div>
+                                    </div>
+
+                                    <div class="info-row">
+                                        <div class="title">
+                                            <i class="fa-solid fa-location-dot"></i>
+                                            Address
+                                        </div>
+
+                                        <div class="value">
+                                            Battambang, Cambodia
+                                        </div>
+                                    </div>
+
+                                    <div class="info-row">
+                                        <div class="title">
+                                            <i class="fa-solid fa-globe"></i>
+                                            Website
+                                        </div>
+
+                                        <div class="value">
+                                            www.school.edu.kh
+                                        </div>
+                                    </div>
+
+                                    <div class="info-row">
+                                        <div class="title">
+                                            <i class="fa-solid fa-star"></i>
+                                            Motto
+                                        </div>
+
+                                        <div class="value">
+                                            Education for a Bright Future
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- ================= Theme ================= -->
+
+                        <div class="tab-content" id="theme">
+
+                            <div class="content-header">
+                                <h2>
+                                    <i class="fa-solid fa-sun"></i>
+                                    Light
+                                </h2>
+
+                                <p>
+                                    Choose your preferred theme.
+                                </p>
+                            </div>
+
+                            <div class="theme-grid">
+
+                                <div class="theme-card active" data-theme="light">
+
+                                    <i class="fa-solid fa-sun"></i>
+
+                                    <h3>Light Mode</h3>
+
+                                    <p>
+                                        Light background and dark text
+                                    </p>
+
+                                </div>
+
+                                <div class="theme-card" data-theme="dark">
+
+                                    <i class="fa-solid fa-moon"></i>
+
+                                    <h3>Dark Mode</h3>
+
+                                    <p>
+                                        Dark background and light text
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- ================= Language ================= -->
+
+                        <div class="tab-content" id="language">
+
+                            <div class="content-header">
+                                <h2>
+                                    <i class="fa-solid fa-globe"></i>
+                                    Language
+                                </h2>
+
+                                <p>
+                                    Choose application language.
+                                </p>
+                            </div>
+
+                            <div class="theme-grid">
+
+                                <div class="theme-card active">
+
+                                    <h2>🇺🇸</h2>
+
+                                    <h3>English</h3>
+
+                                </div>
+
+                                <div class="theme-card">
+
+                                    <h2>🇰🇭</h2>
+
+                                    <h3>Khmer</h3>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- ================= About ================= -->
+
+                        <div class="tab-content" id="about">
+
+                            <div class="content-header">
+                                <h2>
+                                    <i class="fa-solid fa-circle-info"></i>
+                                    About
+                                </h2>
+
+                                <p>
+                                    View application information.
+                                </p>
+                            </div>
+
+                            <div class="school-info">
+
+                                <div class="info-row">
+                                    <div class="title">Application Name</div>
+                                    <div class="value">
+                                        School Management System
+                                    </div>
+                                </div>
+
+                                <div class="info-row">
+                                    <div class="title">Version</div>
+                                    <div class="value">
+                                        1.0.0
+                                    </div>
+                                </div>
+
+                                <div class="info-row">
+                                    <div class="title">Developer</div>
+                                   <div class="value brother-list">
+    <span class="brother">Mr. Lyheng</span>
+    <span class="brother">Mr. Phannit</span>
+    <span class="brother">Mr. Both</span>
+    <span class="brother">Mr. Tola</span>
+    <span class="brother">Mr. Somreth</span>
+</div>
+                                </div>
+
+                                <div class="info-row">
+                                    <div class="title">Copyright</div>
+                                    <div class="value">
+                                       © 2026 School Management System
+Developed by Lok Bong Team.
+All Rights Reserved.
+                                    </div>
+                                </div>
+
+                                <div class="info-row">
+                                    <div class="title">Description</div>
+                                    <div class="value">
+                                        A comprehensive solution for managing students,
+                                        teachers, examinations and school activities.
+                                    </div>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/appwrite@13.0.1"></script>
+
+<script type="module" src="../JS/appwriteConfig.js"></script>
+
+<script type="module" src="../JS/auth.js"></script>
+
+<script src="../JS/validator.js"></script>
+
+<script src="../JS/notifications.js"></script>
+
+<script type="module" src="../JS/component.js"></script>
+
+<script src="../JS/Settings.js"></script>
+
+</body>
+
+</html>

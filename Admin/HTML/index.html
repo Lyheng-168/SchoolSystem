@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DASHBOARD-គ្រប់គ្រង់ទូទៅ</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="stylesheet" href="../CSS/StyleDashboard.css" />
+    <link rel="stylesheet" href="../CSS/dashboard-analytics.css" />
+  </head>
+
+  <body>
+    <div class="page">
+      <nav class="navbar">
+        <div class="logo">
+          <img src="../Image/WatTn.png" alt="Logo" />
+          <div class="text">
+            <p>ពុទ្ធិកបឋមសិក្សាសម្ដេចព្រះអភិសិរីធម្មិការាម</p>
+          </div>
+        </div>
+        <div class="controls">
+          <!-- <div class="theme-toggle" id="theme-toggle" title="Toggle theme">
+            <i class="fa-solid fa-moon"></i>
+          </div> -->
+          <div class="account">
+            <button
+              type="button"
+              class="notification"
+              aria-label="Notifications"
+              title="Notifications"
+            >
+              <i class="fa-solid fa-bell"></i>
+            </button>
+            <div class="profile">
+              <img src="../Image/WatTn.png" alt="Profile" />
+              <p>Admin</p>
+            </div>
+          </div>
+        </div>
+        <div class="menu-toggle" id="menu-toggle">
+          <i class="fa-solid fa-bars"></i>
+        </div>
+      </nav>
+      <main class="container">
+        <div id="sidebar-container"></div>
+<div class="menu-overlay" id="menu-overlay"></div>
+        <div class="main">
+          <div style="margin-bottom: 30px">
+            <h1 style="margin-bottom: 5px">Welcome to Dashboard</h1>
+            <p style="color: var(--muted)">
+              សូមស្វាគមន៍មកកាន់ផ្ទៃតាប្លូរបស់អ្នកគ្រប់គ្រង់ទូទៅ
+            </p>
+          </div>
+
+          <div class="metrics-grid" id="metrics-container"></div>
+
+          <div class="charts-container">
+            <div id="student-distribution-chart"></div>
+            <div id="attendance-trend-chart"></div>
+          </div>
+
+          <div class="charts-container">
+            <div id="performance-chart"></div>
+          </div>
+
+          <div class="activity-section">
+            <div class="recent-activities-container">
+              <h3>Recent Activities</h3>
+              <div class="activities-list" id="recent-activities"></div>
+            </div>
+            <div class="quick-actions-container-margin"
+              style="
+                background: var(--surface);
+                border-radius: 12px;
+                padding: 20px;
+                box-shadow: 0 2px 8px var(--card-shadow);
+              "
+            >
+              <h3
+                style="
+                  margin: 0 0 20px 0;
+                  font-size: 16px;
+                  color: var(--text);
+                  font-weight: 600;
+                "
+              >
+                Quick Actions
+              </h3>
+              <div id="quick-actions" class="quick-actions-container" ></div>
+            </div>
+          </div>
+
+          <div class="chart-wrapper" style="max-width: 500px">
+            <h3>Calendar</h3>
+            <div class="calendar">
+              <div class="calendar-header">
+                <button id="prev">
+                  <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                <h2 id="month-year"></h2>
+                <button id="next">
+                  <i class="fa-solid fa-chevron-right"></i>
+                </button>
+              </div>
+              <div class="weekdays">
+                <div>Sun</div>
+                <div>Mon</div>
+                <div>Tue</div>
+                <div>Wed</div>
+                <div>Thu</div>
+                <div>Fri</div>
+                <div>Sat</div>
+              </div>
+              <div class="days" id="calendar-days"></div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </body>
+  <script src="https://cdn.jsdelivr.net/npm/appwrite@13.0.1"></script>
+  <script type="module" src="../JS/appwriteConfig.js"></script>
+  <script type="module" src="../JS/auth.js"></script>
+  <script src="../JS/validator.js"></script>
+  <script src="../JS/notifications.js"></script>
+  <script type="module" src="../JS/component.js"></script>
+  <script type="module" src="../JS/dashboard.js"></script>
+  <script>
+    // ================= MOBILE MENU NAVIGATION =================
+    
+
+    
+
+    // ================= ACCOUNT DROPDOWN =================
+    const accountBtn = document.getElementById('account-btn');
+    const accountDropdown = document.getElementById('account-dropdown');
+    
+    if (accountBtn && accountDropdown) {
+      accountBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        accountDropdown.classList.toggle('active');
+      });
+      
+      // Close dropdown if user clicks anywhere else outside it
+      document.addEventListener('click', () => {
+        accountDropdown.classList.remove('active');
+      });
+    }
+
+    // ================= DYNAMIC CALENDAR ENGINE =================
+    const monthYear = document.getElementById('month-year');
+    const calendarDays = document.getElementById('calendar-days');
+    const prevBtn = document.getElementById('prev');
+    const nextBtn = document.getElementById('next');
+    
+    let date = new Date();
+
+    function renderCalendar() {
+      const year = date.getFullYear();
+      const month = date.getMonth();
+      const firstDay = new Date(year, month, 1).getDay();
+      const lastDate = new Date(year, month + 1, 0).getDate();
+      const today = new Date();
+      
+      const monthNames = [
+        'January', 'February', 'March', 'April', 'May', 'June',
+        'July', 'August', 'September', 'October', 'November', 'December'
+      ];
+
+      // Update header text grid display
+      monthYear.innerHTML = `${monthNames[month]} ${year}`;
+      calendarDays.innerHTML = '';
+
+      // 1. Render empty offset boxes for days matching previous month padding
+      for (let i = 0; i < firstDay; i++) {
+        const emptyDiv = document.createElement('div');
+        emptyDiv.classList.add('empty');
+        calendarDays.appendChild(emptyDiv);
+      }
+
+      // 2. Render actual numbers of the current active month
+      for (let day = 1; day <= lastDate; day++) {
+        const dayDiv = document.createElement('div');
+        dayDiv.innerHTML = day;
+        
+        // Match today's high-contrast highlight state
+        if (
+          day === today.getDate() &&
+          month === today.getMonth() &&
+          year === today.getFullYear()
+        ) {
+          dayDiv.classList.add('today');
+        }
+
+        // Handle custom user select highlights
+        dayDiv.addEventListener('click', () => {
+          const allDays = calendarDays.querySelectorAll('div:not(.empty)');
+          allDays.forEach((d) => d.classList.remove('active-day'));
+          dayDiv.classList.add('active-day');
+        });
+
+        calendarDays.appendChild(dayDiv);
+      }
+    }
+
+    // Initialize calendar render frame
+    renderCalendar();
+
+    // Month Navigation Click Triggers
+    prevBtn.addEventListener('click', () => {
+      date.setMonth(date.getMonth() - 1);
+      renderCalendar();
+    });
+
+    nextBtn.addEventListener('click', () => {
+      date.setMonth(date.getMonth() + 1);
+      renderCalendar();
+    });
+  </script>
+</html>

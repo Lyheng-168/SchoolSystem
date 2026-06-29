@@ -1,0 +1,56 @@
+body{
+    background:#eef2ff;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:sans-serif;
+}
+
+.auth-card{
+    width:450px;
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,.1);
+    text-align:center;
+}
+
+.logo{
+    width:100px;
+    margin-bottom:15px;
+}
+
+.form-control{
+    height:55px;
+}
+
+.btn-primary{
+    height:55px;
+    font-size:18px;
+}
+.password-toggle{
+    cursor:pointer;
+    background:#fff;
+    border-left:none;
+}
+
+.input-group .form-control{
+    border-right:none;
+}
+
+.input-group .form-control:focus{
+    box-shadow:none;
+}
+
+.password-toggle i{
+    font-size:18px;
+}
+@media(max-width:576px){
+
+    .auth-card{
+        width:95%;
+        padding:25px;
+    }
+
+}

@@ -1,0 +1,462 @@
+﻿/* Student Management Page Styles */
+
+.student-page {
+  padding: 24px 0 0 0;
+}
+
+.search-all {
+  background-color: var(--surface);
+  padding: 28px;
+  display: grid;
+  gap: 24px;
+  border-radius: 24px;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.06);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.search-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 18px;
+  align-items: center;
+}
+
+.search-all .title h2 {
+  margin: 0;
+  font-size: 28px;
+  color: var(--text);
+}
+
+.search-all .subtitle {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.search {
+  display: flex;
+  width: min(100%, 480px);
+  background: var(--surface-strong);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.search input {
+  flex: 1;
+  padding: 14px 18px;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font-size: 15px;
+}
+
+.search input::placeholder {
+  color: rgba(75, 85, 99, 0.65);
+}
+
+.search button {
+  width: 60px;
+  border: 0;
+  background: var(--primary);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.add-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: flex-end;
+}
+
+.add-actions button {
+  padding: 12px 18px;
+  border: none;
+  border-radius: 999px;
+  background: var(--primary);
+  color: #ffffff;
+  cursor: pointer;
+  transition: transform 0.2s ease, filter 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+}
+
+.add-actions button:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+}
+
+.student-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 26px;
+}
+
+.summary-card {
+  background: var(--surface);
+  padding: 22px;
+  border-radius: 20px;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.summary-card h3 {
+  margin: 0 0 10px;
+  font-size: 32px;
+  color: var(--text);
+}
+
+.summary-card span {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.student-table-wrapper {
+  margin-top: 32px;
+  background: var(--surface);
+  border-radius: 24px;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  overflow: hidden;
+}
+
+.table-responsive {
+  overflow-x: auto;
+  width: 100%;
+}
+
+.table-data {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 900px;
+}
+
+.table-data thead {
+  background: rgba(59, 130, 246, 0.08);
+}
+
+.table-data th {
+  padding: 18px 20px;
+  text-align: left;
+  font-size: 13px;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.table-data tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+.table-data tbody tr:hover {
+  background: rgba(59, 130, 246, 0.06);
+}
+
+.table-data td {
+  padding: 18px 20px;
+  vertical-align: middle;
+  font-size: 15px;
+  color: var(--text);
+}
+
+.action-btns {
+  display: flex;
+  gap: 10px;
+}
+
+.action-btns i {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  cursor: pointer;
+}
+
+.edit-btn {
+  background: rgba(59, 130, 246, 0.14);
+  color: #2563eb;
+}
+
+.delete-btn {
+  background: rgba(239, 68, 68, 0.14);
+  color: #dc2626;
+}
+
+.action-btns i:hover {
+  background: rgba(59, 130, 246, 0.18);
+}
+
+.delete-btn:hover {
+  background: rgba(239, 68, 68, 0.18);
+}
+.edit-btn {
+    background: rgb(0, 21, 255);
+    color: rgb(255, 255, 255);
+    border: none;
+    padding: 6px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-right: 5px;
+    transition: 0.2s;
+}
+
+.edit-btn:hover {
+    background: #d4ac0d;
+    transform: scale(1.05);
+}
+
+.delete-btn {
+    background: #e74c3c;
+    color: white;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.delete-btn:hover {
+    background: #c0392b;
+    transform: scale(1.05);
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.modal.active {
+  display: flex;
+}
+
+.modal-content {
+  width: min(520px, calc(100% - 32px));
+  background: var(--surface);
+  padding: 30px;
+  border-radius: 24px;
+  box-shadow: 0 24px 48px rgba(15, 23, 42, 0.12);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 24px;
+  gap: 20px;
+}
+
+.close-btn {
+  font-size: 28px;
+  cursor: pointer;
+  color: var(--muted);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.form-group.full-width {
+  grid-column: 1 / -1;
+}
+
+.form-group label {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.required {
+  color: #ef4444;
+}
+
+.form-group input,
+.form-group select {
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  background: var(--surface-strong);
+  color: var(--text);
+  font-size: 15px;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(26, 50, 227, 0.08);
+}
+
+.modal-header h2 {
+  margin: 0;
+  font-size: 1.7rem;
+}
+
+.modal-note {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.cancel-btn {
+  padding: 14px 20px;
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  background: transparent;
+  color: var(--text);
+  border-radius: 14px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.save-btn {
+  width: auto;
+  padding: 14px 20px;
+  border: none;
+  background: var(--primary);
+  color: #ffffff;
+  border-radius: 14px;
+  cursor: pointer;
+  font-weight: 700;
+  transition: filter 0.2s ease, transform 0.2s ease;
+}
+
+.save-btn:hover {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+}
+
+.toast-message {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  background: rgba(15, 23, 42, 0.94);
+  color: white;
+  padding: 14px 18px;
+  border-radius: 12px;
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.24);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  z-index: 10000;
+  pointer-events: none;
+}
+
+.toast-message.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+.error-message {
+    display: block;
+    color: #e53935;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+input.invalid {
+    border: 1px solid #e53935;
+}
+
+/* ================= RESPONSIVE LAYOUT ADDITIONS ================= */
+.main {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+/* Desktop layout rules: hide slide-out panel closing toggle elements */
+@media (min-width: 920px) {
+  #close-menu {
+    display: none !important;
+  }
+}
+
+@media (max-width: 1100px) {
+  .student-summary {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 860px) {
+  .student-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .search-all {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 20px;
+  }
+
+  .search {
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .add-actions {
+    justify-content: flex-start;
+    width: 100%;
+    gap: 10px;
+  }
+
+  .add-actions button {
+    flex: 1;
+    justify-content: center;
+    font-size: 14px;
+    padding: 10px 14px;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Step down low priority columns on standard tablet/mobile screens */
+  .table-data th:nth-child(7),
+  .table-data td:nth-child(7),
+  .table-data th:nth-child(8),
+  .table-data td:nth-child(8) {
+    display: none;
+  }
+}
+
+@media (max-width: 520px) {
+  /* Compact column viewports */
+  .table-data th:nth-child(4), 
+  .table-data td:nth-child(4) {
+    display: none;
+  }
+  
+  .modal-content {
+    padding: 20px;
+  }
+  
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}

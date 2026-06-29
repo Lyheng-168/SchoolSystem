@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="../../FrontEnd/Admin/CSS/StyleDashboard.css">
+    <link rel="stylesheet" href="../Admin/CSS/Teacher.css">
+</head>
+
+<body>
+    <div class="page">
+        <nav class="navbar">
+            <div class="logo">
+                <img src="../../FrontEnd/Admin/Image/WatTn.png" alt="Logo">
+                <div class="text">
+                    <p>ពុទ្ធិកបឋមសិក្សាសម្ដេចព្រះអភិសិរីធម្មិការាម</p>
+                </div>
+            </div>
+            <div class="account">
+                <div class="notification">
+                    <i class="fa-solid fa-bell"></i>
+                </div>
+                <div class="profile">
+                    <img src="../../FrontEnd/Admin/Image/WatTn.png" alt="Profile">
+                    <p>Admin</p>
+                </div>
+            </div>
+            <div class="theme-toggle" id="theme-toggle" title="Toggle dark mode">
+                <i class="fa-solid fa-moon"></i>
+            </div>
+            <div class="menu-toggle" id="menu-toggle">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </nav>
+        <main class="container">
+            <div class="slider">
+              
+
+                <div class="item">
+                    <div class="left">
+                        <i class="fa-solid fa-user-graduate"></i>
+                        <p>Students</p>
+                    </div>
+                    <div class="right">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </div>
+                </div>
+
+              
+                <div class="item">
+                    <div class="left">
+                        <i class="fa-solid fa-book"></i>
+                        <p>Library</p>
+                    </div>
+                    <div class="right">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </div>
+                </div>
+                <div class="item">
+                    <div class="left">
+                        <i class="fa-solid fa-calendar-check"></i>
+                        <p>Attendance</p>
+                    </div>
+                    <div class="right">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </div>
+                </div>
+                <div class="item">
+                    <div class="left">
+                        <i class="fa-solid fa-book-open"></i>
+                        <p>Subjects</p>
+                    </div>
+                    <div class="right">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </div>
+                </div>
+                <div class="item">
+                    <div class="left">
+                        <i class="fa-solid fa-file-lines"></i>
+                        <p>Exams</p>
+                    </div>
+                    <div class="right">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </div>
+                </div>
+                <div class="item">
+                    <div class="left">
+                        <i class="fa-solid fa-calendar-days"></i>
+                        <p>Events</p>
+                    </div>
+                    <div class="right">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </div>
+                </div>
+               
+                <div class="item">
+                    <div class="left">
+                        <i class="fa-solid fa-gear"></i>
+                        <p>Settings</p>
+                    </div>
+                    <div class="right">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="main">
+                <div class="date">
+                    <div class="calendar">
+                        <div class="calendar-header">
+                            <button id="prev">
+                                <i class="fa-solid fa-chevron-left"></i>
+                            </button>
+                            <h2 id="month-year"></h2>
+                            <button id="next">
+                                <i class="fa-solid fa-chevron-right"></i>
+                            </button>
+                        </div>
+                        <div class="weekdays">
+                            <div>Sun</div>
+                            <div>Mon</div>
+                            <div>Tue</div>
+                            <div>Wed</div>
+                            <div>Thu</div>
+                            <div>Fri</div>
+                            <div>Sat</div>
+                        </div>
+                        <div class="days" id="calendar-days"></div>
+                    </div>
+                </div>
+                <!-- <div class="time-date">
+                    <p id="time">Geu</p>
+                </div> -->
+        </main>
+    </div>
+</body>
+<script>
+    const monthYear = document.getElementById("month-year");
+    const calendarDays = document.getElementById("calendar-days");
+    const prevBtn = document.getElementById("prev");
+    const nextBtn = document.getElementById("next");
+    let date = new Date();
+    function renderCalendar() {
+        const year = date.getFullYear();
+        const month = date.getMonth();
+        const firstDay = new Date(year, month, 1).getDay();
+        const lastDate = new Date(year, month + 1, 0).getDate();
+        const today = new Date();
+        const monthNames = [
+            "January", "February", "March", "April",
+            "May", "June", "July", "August",
+            "September", "October", "November", "December"
+        ];
+        monthYear.innerHTML =
+            `${monthNames[month]} ${year}`;
+        calendarDays.innerHTML = "";
+        // Empty days
+        for (let i = 0; i < firstDay; i++) {
+            const emptyDiv = document.createElement("div");
+            emptyDiv.classList.add("empty");
+            calendarDays.appendChild(emptyDiv);
+        }
+        // Dates
+        for (let day = 1; day <= lastDate; day++) {
+            const dayDiv = document.createElement("div");
+            dayDiv.innerHTML = day;
+            // Today Highlight
+            if (
+                day === today.getDate() &&
+                month === today.getMonth() &&
+                year === today.getFullYear()
+            ) {
+                dayDiv.classList.add("today");
+            }
+            // Click Active Day
+            dayDiv.addEventListener("click", () => {
+                document
+                    .querySelectorAll(".days div")
+                    .forEach(d => d.classList.remove("active-day"));
+                dayDiv.classList.add("active-day");
+            });
+            calendarDays.appendChild(dayDiv);
+        }
+    }
+    renderCalendar();
+    prevBtn.addEventListener("click", () => {
+        date.setMonth(date.getMonth() - 1);
+        renderCalendar();
+    });
+
+    // Next Month
+    nextBtn.addEventListener("click", () => {
+        date.setMonth(date.getMonth() + 1);
+        renderCalendar();
+    });
+
+    // ================= MOBILE MENU =================
+    const menuToggle =
+        document.getElementById("menu-toggle");
+    const slider =
+        document.querySelector(".slider");
+    menuToggle.addEventListener("click", () => {
+        slider.classList.toggle("active");
+    });
+
+    // ================= ACCOUNT DROPDOWN =================
+    const accountBtn =
+        document.getElementById("account-btn");
+    const accountDropdown =
+        document.getElementById("account-dropdown");
+    if (accountBtn && accountDropdown) {
+        accountBtn.addEventListener("click", () => {
+            accountDropdown.classList.toggle("active");
+        });
+    }
+</script>
+<script src="../Admin/JS/component.js"></script>
+
+</html>

@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Event Management</title>
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    />
+
+    <link rel="stylesheet" href="../CSS/StyleDashboard.css" />
+    <link rel="stylesheet" href="../CSS/Events.css" />
+  </head>
+
+  <body>
+    <div class="page">
+      <!-- Navbar -->
+      <div id="navbar-container"></div>
+
+      <main class="container">
+        <!-- Sidebar -->
+        <div id="sidebar-container"></div>
+
+        <div class="menu-overlay" id="menu-overlay"></div>
+
+        <div class="main event-page">
+          <!-- HEADER -->
+
+          <section class="event-header">
+            <div class="header-text">
+              <h1>Events</h1>
+
+              <p>Manage school events, ceremonies, meetings and activities.</p>
+
+              <div class="search-box">
+                <input
+                  type="search"
+                  id="event-search"
+                  placeholder="Search events..."
+                />
+
+                <button>
+                  <i class="fas fa-search"></i>
+                </button>
+              </div>
+            </div>
+
+            <button class="btn-primary" onclick="openModal()">
+              <i class="fas fa-calendar-plus"></i>
+
+              Add Event
+            </button>
+          </section>
+
+          <!-- SUMMARY CARDS -->
+
+          <section class="event-summary">
+            <div class="summary-card">
+              <h2 id="total-events">0</h2>
+
+              <p>Total Events</p>
+            </div>
+
+            <div class="summary-card">
+              <h2 id="upcoming-events">0</h2>
+
+              <p>Upcoming</p>
+            </div>
+
+            <div class="summary-card">
+              <h2 id="today-events">0</h2>
+
+              <p>Today</p>
+            </div>
+
+            <div class="summary-card">
+              <h2 id="completed-events">0</h2>
+
+              <p>Completed</p>
+            </div>
+          </section>
+
+          <!-- FILTER BUTTONS -->
+
+          <section class="event-filter">
+            <button class="filter-btn active" data-filter="all">
+              All Events
+            </button>
+
+            <button class="filter-btn" data-filter="Upcoming">Upcoming</button>
+
+            <button class="filter-btn" data-filter="Today">Today</button>
+
+            <button class="filter-btn" data-filter="Completed">
+              Completed
+            </button>
+          </section>
+
+          <!-- EVENT TABLE -->
+
+          <section class="table-card">
+            <div class="table-wrapper">
+              <table class="event-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+
+                    <th>EVENT NAME</th>
+
+                    <th>CATEGORY</th>
+
+                    <th>DATE</th>
+
+                    <th>TIME</th>
+
+                    <th>LOCATION</th>
+
+                    <th>STATUS</th>
+
+                    <th>ACTION</th>
+                  </tr>
+                </thead>
+
+                <tbody id="event-table-body"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- ADD / EDIT EVENT MODAL -->
+
+          <div class="modal" id="event-modal">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h2 id="modal-title">Add Event</h2>
+
+                <button class="close-btn" onclick="closeModal()">
+                  <i class="fa-solid fa-xmark"></i>
+                </button>
+              </div>
+
+              <form id="event-form">
+                <input type="hidden" id="event-id" />
+
+                <div class="form-group">
+                  <label> Event Name </label>
+
+                  <input
+                    type="text"
+                    id="event-name"
+                    placeholder="Enter event name"
+                    required
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label> Category </label>
+
+                  <select id="event-category" required>
+                    <option value="">Select Category</option>
+
+                    <option>Ceremony</option>
+
+                    <option>Meeting</option>
+
+                    <option>Competition</option>
+
+                    <option>Sport</option>
+
+                    <option>Holiday</option>
+
+                    <option>Training</option>
+
+                    <option>Seminar</option>
+
+                    <option>Club Activity</option>
+
+                    <option>Exhibition</option>
+
+                    <option>Other</option>
+                  </select>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label> Date </label>
+
+                    <input type="date" id="event-date" required />
+                  </div>
+
+                  <div class="form-group">
+                    <label> Start Time </label>
+
+                    <input type="time" id="start-time" required />
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label> End Time </label>
+
+                    <input type="time" id="end-time" required />
+                  </div>
+
+                  <div class="form-group">
+                    <label> Location </label>
+
+                    <input
+                      type="text"
+                      id="event-location"
+                      placeholder="Enter location"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label> Organizer </label>
+
+                  <input
+                    type="text"
+                    id="event-organizer"
+                    placeholder="Enter organizer"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label> Description </label>
+
+                  <textarea
+                    id="event-description"
+                    rows="4"
+                    placeholder="Enter description"
+                  ></textarea>
+                </div>
+
+                <div class="modal-actions">
+                  <button
+                    type="button"
+                    class="btn-secondary"
+                    onclick="closeModal()"
+                  >
+                    Cancel
+                  </button>
+
+                  <button type="submit" class="btn-primary">Save Event</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+<script src="https://cdn.jsdelivr.net/npm/appwrite@13.0.1"></script>
+  <script type="module" src="../JS/component.js"></script>
+<script type="module" src="../JS/Events.js"></script>
+  </body>
+</html>

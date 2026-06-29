@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Management</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link rel="stylesheet" href="../CSS/StyleDashboard.css">
+    <link rel="stylesheet" href="../CSS/Teacher.css">
+</head>
+
+<body>
+
+<div class="page">
+    <div id="navbar-container"></div>
+
+    <main class="container">
+        <div id="sidebar-container"></div>
+        <div class="menu-overlay" id="menu-overlay"></div>
+        <div class="main teacher-page">
+
+            <!-- HEADER -->
+            <div class="page-header">
+                <div>
+                    <span class="eyebrow">Faculty administration</span>
+                    <h1>Teacher Management</h1>
+                    <p class="subtitle">Streamline teacher profiles, subject assignments, and grades.</p>
+                </div>
+            </div>
+
+            <!-- SUMMARY -->
+            <section class="teacher-summary">
+                <article class="card">
+                    <p>Total teachers</p>
+                    <h2 id="total-teachers">0</h2>
+                </article>
+            </section>
+
+            <!-- TOOLBAR -->
+            <div class="teacher-toolbar">
+
+                <div class="toolbar-left">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input id="teacher-search" type="search" placeholder="Search teacher...">
+                    </div>
+                </div>
+
+                <div class="toolbar-right">
+                    <button class="btn btn-primary" onclick="openModal()">
+                        <i class="fas fa-user-plus"></i> Add Teacher
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- TABLE -->
+            <section class="table-card">
+                <div class="table-wrapper">
+                    <table class="teacher-table">
+
+                        <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Subject</th>
+                            <th>Teaching Grade</th>
+                            <th>Email</th>
+                            <th>Actions</th>
+                        </tr>
+                        </thead>
+
+                        <tbody id="teacher-table-body"></tbody>
+
+                    </table>
+                </div>
+            </section>
+
+        </div>
+    </main>
+</div>
+
+<!-- MODAL -->
+<div id="teacher-modal" class="modal">
+    <div class="modal-content">
+
+        <h2 id="modal-title">Add Teacher</h2>
+
+        <form id="teacher-form">
+
+            <input type="hidden" id="teacher-id">
+
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" id="teacher-name" required>
+            </div>
+
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="teacher-email" required>
+            </div>
+
+            <div class="form-group">
+                <label>Subject</label>
+                <input type="text" id="teacher-subject" required>
+            </div>
+
+            <div class="form-group">
+                <label>Phone</label>
+                <input
+    type="text"
+    id="teacher-phone"
+    inputmode="numeric"
+    placeholder="e.g. 012345678"
+>
+                 <small id="teacher-phone-error" class="error-message"></small>
+            </div>
+
+            <!-- ✅ GRADE (IMPORTANT FIX) -->
+            <div class="form-group">
+                <label>Grade</label>
+                <select id="teacher-grade" required>
+                    <option value="">Select Grade</option>
+                    <option value="Grade 1" class="garde">Grade 1</option>
+                    <option value="Grade 2" class="garde">Grade 2</option>
+                    <option value="Grade 3" class="garde">Grade 3</option>
+                    <option value="Grade 4" class="garde">Grade 4</option>
+                    <option value="Grade 5" class="garde">Grade 5</option>
+                    <option value="Grade 6" class="garde">Grade 6</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Profile Image</label>
+                <input type="file" id="teacher-profileImage">
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="btn" onclick="closeModal()">Cancel</button>
+                <button type="submit" class="btn btn-primary">Save</button>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/appwrite@13.0.1"></script>
+<script type="module" src="../JS/component.js"></script>
+<script type="module" src="../JS/Teacher.js"></script>
+
+<script>
+function openModal(id = null) {
+    const modal = document.getElementById("teacher-modal");
+    const form = document.getElementById("teacher-form");
+
+    if (!modal || !form) return;
+
+    if (id && window.editTeacher) {
+        window.editTeacher(id);
+        return;
+    }
+
+    form.reset();
+    document.getElementById("teacher-id").value = "";
+    document.getElementById("modal-title").innerText = "Add Teacher";
+
+    modal.classList.add("active");
+    document.body.classList.add("modal-open");
+}
+
+function closeModal() {
+    document.getElementById("teacher-modal").classList.remove("active");
+    document.body.classList.remove("modal-open");
+}
+</script>
+
+</body>
+</html>

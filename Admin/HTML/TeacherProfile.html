@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Profile</title>
+
+    <link rel="stylesheet" href="../CSS/StyleDashboard.css">
+    <link rel="stylesheet" href="../CSS/TeacherProfile.css">
+</head>
+<body>
+
+<div class="main">
+
+    <div class="profile-card">
+
+        <img id="teacher-photo" class="profile-image">
+
+        <h1 id="teacher-name"></h1>
+
+        <div class="profile-info">
+
+            <div class="info-box">
+                <label>Email</label>
+                <p id="teacher-email"></p>
+            </div>
+
+            <div class="info-box">
+                <label>Subject</label>
+                <p id="teacher-subject"></p>
+            </div>
+
+            <div class="info-box">
+                <label>Phone</label>
+                <p id="teacher-phone"></p>
+            </div>
+
+            <div class="info-box">
+                <label >Grade</label>
+                 <p id="teacher-grade"></p>
+            </div>
+
+            <div class="info-box">
+                <label>Created At</label>
+                <p id="teacher-created"></p>
+            </div>
+
+        </div>
+
+        <button onclick="history.back()" class="back-btn">
+            ← Back
+        </button>
+
+    </div>
+
+</div>
+<script src="https://cdn.jsdelivr.net/npm/appwrite@13.0.1"></script>
+<script type="module" src="../JS/TeacherProfile.js"></script>
+
+</body>
+</html>
